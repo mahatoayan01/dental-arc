@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: #f8f7f2;
+    color: #1d2745;
+  }
+
+  html[data-text-size='large'] {
+    font-size: 17.5px;
+  }
+
+  html[data-text-size='larger'] {
+    font-size: 19px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle editorial architectural hairline */
+.hairline-card {
+  border: 1px solid #e3ddd6;
+  background-color: #ffffff;
+  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+}
+
+.hairline-card:hover {
+  border-color: #b08d32;
+  box-shadow: 0 14px 40px -18px rgba(29, 39, 69, 0.12);
+}
+
+/* Arch cutout mask */
+.arch-frame {
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+}
+
+/* Subtle focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #9a7824;
+  outline-offset: 2px;
+}
